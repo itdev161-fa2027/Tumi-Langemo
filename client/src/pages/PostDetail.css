@@ -93,3 +93,45 @@
   color: #21a1c4;
   text-decoration: underline;
 }
+
+.post-detail-body h1,
+.post-detail-body h2,
+.post-detail-body h3 {
+  margin: 20px 0 10px;
+}
+
+.post-detail-body ul,
+.post-detail-body ol {
+  padding-left: 25px;
+  margin: 10px 0;
+}
+
+.post-detail-body a {
+  color: #007bff;
+}
+
+.post-detail-body code {
+  font-family: monospace;
+  background-color: #f4f4f4;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.post-detail-body pre {
+  background-color: #f4f4f4;
+  padding: 12px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.post-detail-body pre code {
+  padding: 0;
+  background: none;
+}
+
+.post-detail-body blockquote {
+  border-left: 4px solid #ccc;
+  margin: 10px 0;
+  padding-left: 15px;
+  color: #555;
+}

@@ -2,6 +2,8 @@ import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getPostById, deletePost } from '../services/api';
 import { AuthContext } from '../context/authContext';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import './PostDetail.css';
 
 const PostDetail = () => {
@@ -99,9 +101,7 @@ const PostDetail = () => {
           </span>
         </div>
         <div className="post-detail-body">
-          {post.body.split('\n').map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+          <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>
         </div>
           {canModify && (
             <div className="post-actions">
