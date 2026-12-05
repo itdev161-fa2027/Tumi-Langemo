@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import './PostForm.css';
 
 const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
@@ -53,7 +55,7 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
       <h2>{mode === 'create' ? 'Create New Post' : 'Edit Post'}</h2>
 
       <form onSubmit={handleSubmit}>
-        <div className="form-group">
+                <div className="form-group">
           <label htmlFor="title">Title</label>
           <input
             type="text"
@@ -81,6 +83,15 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
             disabled={loading}
           />
           {errors.body && <span className="field-error">{errors.body}</span>}
+
+          {body.trim() && (
+            <div className="post-preview">
+              <h3>Preview</h3>
+              <div className="post-detail-body">
+                <Markdown remarkPlugins={[remarkGfm]}>{body}</Markdown>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="form-actions">
