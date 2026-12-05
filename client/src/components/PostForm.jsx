@@ -85,7 +85,7 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
           {errors.body && <span className="field-error">{errors.body}</span>}
 
           {body.trim() && (
-            <div className="post-preview">
+            <div className="form-preview">
               <h3>Preview</h3>
               <div className="post-detail-body">
                 <Markdown remarkPlugins={[remarkGfm]}>{body}</Markdown>
