@@ -10,12 +10,20 @@ const Home = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  // Wait until the user stops typing for 400ms before searching
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 400);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     const fetchPosts = async () => {
       try {
         setLoading(true);
-        const data = await getPosts();
+        const data = await getPosts(debouncedSearch);
         setPosts(data);
         setError(null);
       } catch (err) {
@@ -29,41 +37,69 @@ const Home = () => {
     };
 
     fetchPosts();
-  }, []);
+  }, [debouncedSearch]);
 
+  const handleClear = () => {
+    setSearch('');
+    setDebouncedSearch('');
+  };
+
+  // The search box stays on the page, so only this part changes while loading
+  let content;
   if (loading) {
-    return <div className="container loading">Loading posts...</div>;
-  }
-
-  if (error) {
-    return <div className="container error">{error}</div>;
+    content = <div className="loading">Loading posts...</div>;
+  } else if (error) {
+    content = <div className="error">{error}</div>;
+  } else if (posts.length === 0) {
+    content = (
+      <div className="no-posts">
+        <p>
+          {debouncedSearch
+            ? `No posts found for "${debouncedSearch}".`
+            : 'No posts yet. Check back later!'}
+        </p>
+      </div>
+    );
+  } else {
+    content = (
+      <div className="posts-list">
+        {posts.map((post) => (
+          <PostCard key={post._id} post={post} />
+        ))}
+      </div>
+    );
   }
 
   return (
     <div className="container">
       <div className="home-header">
         <h1>Recent Posts</h1>
-            {user ? (
-              <Link to="/posts/create" className="create-post-button">
-                Create New Post
-              </Link>
-            ) : (
+        {user ? (
+          <Link to="/posts/create" className="create-post-button">
+            Create New Post
+          </Link>
+        ) : (
           <p className="auth-message">
             <Link to="/login">Login</Link> or <Link to="/register">register</Link> to create posts.
           </p>
         )}
       </div>
-      {posts.length === 0 ? (
-        <div className="no-posts">
-          <p>No posts yet. Check back later!</p>
-        </div>
-      ) : (
-        <div className="posts-list">
-          {posts.map((post) => (
-            <PostCard key={post._id} post={post} />
-          ))}
-        </div>
-      )}
+
+      <div className="search-bar">
+        <input
+          type="text"
+          placeholder="Search posts by title or body..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        {search && (
+          <button type="button" onClick={handleClear}>
+            Clear
+          </button>
+        )}
+      </div>
+
+      {content}
     </div>
   );
 };
