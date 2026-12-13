@@ -11,7 +11,7 @@ Hello its me Tumi
 
 ### Video Demonstration
 
-[VIDEO LINK GOES HERE]
+https://www.youtube.com/watch?v=k7Il8xc_Bto
 
 ### Features Added
 
