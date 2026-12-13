@@ -156,11 +156,25 @@ app.post('/api/auth', [
 
 /**
  * @route   GET api/posts
- * @desc    Get all posts
+ * @desc    Get all posts, or search posts by title or body
  */
 app.get('/api/posts', async (req, res) => {
   try {
-    const posts = await Post.find()
+    const search = String(req.query.search || '').trim();
+    let filter = {};
+
+    if (search) {
+      // Escape special characters like . and * so they are searched as normal text
+      const text = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter = {
+        $or: [
+          { title: { $regex: text, $options: 'i' } },
+          { body: { $regex: text, $options: 'i' } },
+        ],
+      };
+    }
+
+    const posts = await Post.find(filter)
       .populate('user', 'name')
       .sort({ createDate: -1 });
 
